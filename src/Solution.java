@@ -168,21 +168,19 @@ public class Solution {
      */
     public static void main(String[] args) {
         for (int leap = 0; leap <= 1; leap++) {
-            System.out.println();
+            System.out.println("\n");
 
             for (int month = 1; month <= 12; month++) {
-                System.out.print("\nComeçando em " + monthName(month) +
+                System.out.print("Começando em " + monthName(month) +
                         "(" + isLeap(leap) + "): ");
 
                 boolean found = false;
 
                 for (int i = month + 1; i <= 12; i++) {
-                    int numberOfDays =
-                            numberOfDaysFromMonthToMonth(month, i, leap);
+                    int numberOfDays = numberOfDaysFromMonthToMonth(month, i, leap);
 
                     if (numberOfDays % 7 == 0) {
-                        System.out.print(monthName(i) +
-                                "(" + numberOfDays + ")   ");
+                        System.out.print(monthName(i) + "(" + numberOfDays + ")   ");
                         found = true;
                     }
                 }
@@ -192,15 +190,15 @@ public class Solution {
             }
         }
 
-        System.out.println(
-                "\n\nDo início do calendário Gregoriano, " +
+        System.out.println("\n");
+        System.out.println("Do início do calendário Gregoriano, " +
                         "os anos que começam no domingo são:");
 
         List<Integer> sundays = yearsBeginsOnSunday(2026);
         for (Integer sunday : sundays) {
             System.out.print(sunday + " ");
         }
-
-        System.out.println("\nSão exatamente " + sundays.size() + " anos.");
+        System.out.println("\n");
+        System.out.println("São exatamente " + sundays.size() + " anos.");
     }
 }
