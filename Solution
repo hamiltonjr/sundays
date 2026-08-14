@@ -1,0 +1,86 @@
+public class Solution {
+    private static int numberOfDaysFromMonthToMonth(int month1, int month2, int leap) {
+        final int[][] daysOfMonth = {
+                {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31},
+                {0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}
+        };
+
+        int total = 0;
+
+        for (int i = month1; i < month2; i++) {
+            total += daysOfMonth[leap][i];
+        }
+
+        return total;
+    }
+
+    private static String monthName(int month) {
+        String[] name = {
+                "", "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+                "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+        };
+
+        return name[month];
+    }
+
+    private static String isLeap(int day) {
+        return (day == 0) ? "não-bissexto" : "bissexto";
+    }
+
+    private static boolean isLeap(int day) {
+        return (ano % 400 == 0) || ((ano % 4 == 0) && (ano % 100 != 0));
+    }
+
+    private int leapYearOn(int yearBegins, int yearEnds) {
+        int total = 0;
+        for (int i=yearBegins; i<yearEnds; i++) {
+            if (isLeap(i)) total++;
+            total++;
+        }
+        return total;
+    }
+
+    private int nextSunday(int day) {
+        int total = 0;
+        while (total < 7) {
+            if (isLeap(i)) {
+                total++;
+                if total == 7) break;
+            }
+            total++;
+        }
+        return total;
+    }
+
+    private static List<Integer> yearsBeginsOnSunday(int yearEnds) {
+        List<Integer> years = new ArrayList<>();
+        int year = 1584;
+        while (year < yearEnds) {
+            years.add(year);
+            year = nextSunday(year);
+        }
+        return years;
+    }
+
+    public static void main(String[] args) {
+        /*for (int leap = 0; leap <= 1; leap++) {
+            System.out.println();
+            for (int month = 1; month <= 12; month++) {
+                System.out.print("\nComeçando em " + monthName(month) + "(" + isLeap(leap) + "): ");
+
+                boolean found = false;
+                for (int i = month+1; i <= 12; i++) {
+                    int numberOfDays = numberOfDaysFromMonthToMonth(month, i, leap);
+                    if (numberOfDays % 7 == 0) {
+                        System.out.print(monthName(i) + "(" + numberOfDays + ")   ");
+                        found = true;
+                    }
+                }
+
+                if (!found) System.out.print("nenhuma outra");
+            }
+        }*/
+        List<Integer> sundays = yearsBeginsOnSunday(2026);
+        System.out.println(sundays);
+    }
+}
